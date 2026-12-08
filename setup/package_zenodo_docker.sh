@@ -45,10 +45,10 @@ fi
 ls -lh "$OUT/$NAME".part-* | awk '{print $5, $9}'
 
 echo "== checking the parts decompress and form a complete archive ($(date '+%F %T'))"
-n=$(cat "$OUT/$NAME".part-* | zstd -dc | tar -t | wc -l)
-status=("${PIPESTATUS[@]}")
-if [[ "${status[*]}" != "0 0 0 0" ]]; then
-  echo "!! check failed: exit codes ${status[*]}"; exit 1
+# (pipefail, set above, makes the substitution fail if any stage of the pipeline fails;
+# PIPESTATUS cannot be read from outside a $( ... ))
+if ! n=$(cat "$OUT/$NAME".part-* | zstd -dc | tar -t | wc -l); then
+  echo "!! check failed: the parts do not decompress into a complete archive"; exit 1
 fi
 echo "   ok: $n entries"
 
