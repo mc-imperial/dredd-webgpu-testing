@@ -1,6 +1,6 @@
 # Mutation Testing and Fuzzing at Scale: Growing the WebGPU Conformance Test Suite
 
-Experiment code for the ICST 2027 paper. We mutate Mesa's NIR compiler with
+Experiment code for the paper. We mutate Mesa's NIR compiler with
 [Dredd](https://github.com/mc-imperial/dredd), find which WebGPU CTS tests reach each mutant
 (run under Dawn and Lavapipe), check which reached mutants survive the CTS, fuzz with
 WGSLsmith to kill survivors and unreached mutants, and reduce the killing programs to CTS tests.
